@@ -49,11 +49,15 @@ export interface TrainTicket {
     id: string;
     from: string;
     to: string;
+    date?: DateValue;
     departureDate?: DateValue;
-    departureTime: string;
-    ticketClass: string;
-    numTickets: number;
-    pricePerTicket: number;
+    time?: string;
+    departureTime?: string;
+    ticketClass?: string;
+    numTickets?: number;
+    numPeople?: number;
+    pricePerTicket?: number;
+    pricePerPerson?: number;
     currency: Currency;
 }
 

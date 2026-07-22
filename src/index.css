@@ -1,0 +1,155 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --background: oklch(1 0 0); /* Pure White */
+    --foreground: oklch(0 0 0); /* Pure Black */
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0 0 0);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0 0 0);
+    --primary: oklch(0 0 0); /* Black for primary actions */
+    --primary-foreground: oklch(1 0 0);
+    --secondary: oklch(0.98 0 0);
+    --secondary-foreground: oklch(0 0 0);
+    --muted: oklch(0.96 0 0);
+    --muted-foreground: oklch(0.2 0 0);
+    --accent: oklch(0.96 0 0);
+    --accent-foreground: oklch(0 0 0);
+    --destructive: oklch(0.5 0.2 25);
+    --border: oklch(0.9 0 0);
+    --input: oklch(0.9 0 0);
+    --ring: oklch(0 0 0 / 0.2);
+    --radius: 0.5rem; /* More standard radius for a clean look */
+}
+
+.dark {
+    --background: oklch(1 0 0);
+    --foreground: oklch(0 0 0);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0 0 0);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0 0 0);
+    --primary: oklch(0 0 0);
+    --primary-foreground: oklch(1 0 0);
+    --secondary: oklch(0.98 0 0);
+    --secondary-foreground: oklch(0 0 0);
+    --muted: oklch(0.96 0 0);
+    --muted-foreground: oklch(0.2 0 0);
+    --accent: oklch(0.96 0 0);
+    --accent-foreground: oklch(0 0 0);
+    --destructive: oklch(0.5 0.2 25);
+    --border: oklch(0.9 0 0);
+    --input: oklch(0.9 0 0);
+    --ring: oklch(0 0 0 / 0.2);
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-background/60 backdrop-blur-xl border-border/50;
+  }
+  .shadow-hover {
+    @apply transition-all duration-500 hover:shadow-premium hover:-translate-y-1;
+  }
+  .border-subtle {
+    @apply border-border/40;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    }
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary/10 selection:text-primary;
+    }
+  html {
+    @apply font-sans;
+    }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading tracking-tight;
+  }
+}
+
+@media print {
+  @page {
+    margin: 1cm;
+    size: A4;
+  }
+  
+  body {
+    background-color: white !important;
+    color: black !important;
+    font-size: 10pt;
+  }
+
+  .print-container {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  /* Force accordion to be open in print if needed, 
+     but usually we just print the visible content */
+  .accordion-content {
+    display: block !important;
+    height: auto !important;
+    opacity: 1 !important;
+  }
+
+  /* Card styling for print */
+  .card {
+    border: 1px solid #eee !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    margin-bottom: 1rem;
+  }
+
+  .card-header {
+    background-color: #f9f9f9 !important;
+    border-bottom: 1px solid #eee !important;
+    padding: 0.5rem !important;
+  }
+
+  .card-title {
+    font-size: 11pt !important;
+    font-weight: bold !important;
+  }
+
+  /* Table-like layouts for print */
+  .grid {
+    display: block !important;
+  }
+
+  .grid > div {
+    margin-bottom: 0.5rem;
+  }
+
+  /* Labels and inputs for print */
+  label {
+    font-size: 8pt !important;
+    color: #666 !important;
+    margin-bottom: 2px !important;
+  }
+
+  input, textarea, select {
+    border: none !important;
+    padding: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    font-size: 10pt !important;
+    background: transparent !important;
+  }
+
+  /* Show all tabs in print */
+  [role="tabpanel"] {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+}
